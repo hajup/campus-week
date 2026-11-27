@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eeeae0">
+  <title>대학생으로 일주일 살아남기</title>
+  <style>
+    :root { color-scheme: light; --paper:#faf8f1; --ink:#263b35; --muted:#637168; --line:#d9ddd0; --green:#365b49; --soft:#e6ecdf; --orange:#97521c; --red:#ad3930; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:#eeeae0; color:var(--ink); font-family:system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif; font-size:16px; line-height:1.65; word-break:keep-all; overflow-wrap:anywhere; }
+    button { font:inherit; cursor:pointer; touch-action:manipulation; }
+    button:focus-visible { outline:3px solid #ab5b21; outline-offset:5px; }
+    button:disabled { cursor:default; }
+    .shell { max-width:772px; margin:0 auto; padding:30px 24px 24px; }
+    .masthead { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:25px; font-size:12px; font-weight:750; letter-spacing:.13em; }
+    .brand { display:flex; align-items:center; gap:9px; }
+    .brand-mark { display:inline-grid; place-items:center; width:27px; height:27px; border:1px solid var(--green); border-radius:50%; font-size:13px; letter-spacing:0; }
+    .edition { color:var(--muted); font-weight:500; }
+    .notebook { background:var(--paper); border:1px solid #d1d5c6; border-radius:5px 19px 19px 5px; box-shadow:4px 5px 0 #e2e0d4,0 14px 45px #263b3509; overflow:hidden; }
+    .binding { height:9px; background:repeating-linear-gradient(90deg,var(--green) 0,var(--green) 25px,#54715b 25px,#54715b 27px); }
+    .content { padding:36px 40px 38px; }
+    h1,h2,h3,p { margin:0; }
+    h1,h2 { line-height:1.28; letter-spacing:-.045em; }
+    h1 { font-size:clamp(32px,6.2vw,49px); font-weight:850; }
+    h2 { font-size:clamp(27px,4.5vw,35px); }
+    h3 { font-size:16px; }
+    [tabindex="-1"]:focus { outline:none; }
+    .eyebrow { color:var(--green); font-size:12px; font-weight:800; letter-spacing:.12em; margin-bottom:17px; }
+    .intro { max-width:480px; color:var(--muted); margin-top:18px; }
+    .pencil-note { display:inline-block; margin-top:22px; padding:3px 10px; background:#f1e6c7; color:#695526; font-size:14px; transform:rotate(-1deg); }
+    .divider { height:1px; background:var(--line); margin:28px 0; }
+    .stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+    .stat-top { display:flex; align-items:baseline; justify-content:space-between; gap:5px; margin-bottom:6px; }
+    .stat-name { font-size:14px; font-weight:700; }
+    .stat-value { font-size:25px; font-weight:800; font-variant-numeric:tabular-nums; line-height:1.3; }
+    progress { display:block; width:100%; height:7px; appearance:none; border:0; border-radius:10px; overflow:hidden; background:#e5e7dd; color:var(--green); accent-color:var(--green); }
+    progress::-webkit-progress-bar { background:#e5e7dd; border-radius:10px; }
+    progress::-webkit-progress-value { background:var(--green); border-radius:10px; }
+    progress::-moz-progress-bar { background:var(--green); }
+    .low .stat-value { color:var(--orange); }
+    .low progress { color:var(--orange); accent-color:var(--orange); }
+    .low progress::-webkit-progress-value { background:var(--orange); }
+    .low progress::-moz-progress-bar { background:var(--orange); }
+    .empty .stat-value { color:var(--red); }
+    .rules { list-style:none; padding:0; margin:25px 0; border-top:1px solid var(--line); }
+    .rules li { padding:12px 0; border-bottom:1px solid var(--line); display:flex; gap:15px; font-size:14px; }
+    .rule-number { color:var(--green); font-weight:800; font-variant-numeric:tabular-nums; }
+    .primary { width:100%; min-height:54px; padding:13px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; color:#fffdf5; background:var(--green); border:1px solid var(--green); border-radius:8px; font-weight:750; text-align:left; }
+    .primary:hover { background:#294b3b; }
+    .primary .arrow { font-size:21px; font-weight:400; }
+    .small-note { color:var(--muted); font-size:12px; margin-top:12px; }
+    .week { list-style:none; display:grid; grid-template-columns:repeat(7,1fr); gap:7px; padding:0; margin:0 0 28px; }
+    .week li { padding:7px 0; text-align:center; border-bottom:2px solid var(--line); color:var(--muted); font-size:13px; }
+    .week .past { border-color:#a3b39b; }
+    .week .today { color:var(--paper); background:var(--green); border-color:var(--green); border-radius:5px; font-weight:800; }
+    .day-label { display:flex; justify-content:space-between; gap:12px; margin-bottom:12px; color:var(--green); font-size:13px; font-weight:750; }
+    .day-count { color:var(--muted); font-weight:500; }
+    .prompt { margin-top:12px; color:var(--muted); font-size:15px; }
+    .choices { display:grid; gap:12px; margin-top:24px; }
+    .choice { display:flex; gap:14px; width:100%; padding:19px 18px; text-align:left; border:1px solid #cbd2c3; background:#fffdf7; border-radius:8px; color:var(--ink); }
+    .choice:hover { border-color:var(--green); background:#edf1e7; }
+    .choice-letter { flex:0 0 29px; height:29px; display:grid; place-items:center; border:1px solid #ccd5c3; border-radius:50%; font-size:13px; font-weight:750; margin-top:1px; }
+    .choice-body { min-width:0; }
+    .choice-title { display:block; font-size:18px; font-weight:750; }
+    .effects { display:flex; flex-wrap:wrap; gap:3px 13px; margin-top:7px; font-size:13px; color:var(--muted); }
+    .effects span { white-space:nowrap; }
+    .effect-negative { color:#87513c; }
+    .effect-positive { color:var(--green); }
+    .result-box { border:1px solid var(--line); border-radius:8px; margin:24px 0; padding:19px; background:#f3f3e9; }
+    .result-label { color:var(--muted); font-size:12px; margin-bottom:5px; }
+    .result-choice { font-size:18px; font-weight:750; }
+    .result-table { width:100%; border-collapse:collapse; margin-top:14px; font-size:14px; font-variant-numeric:tabular-nums; }
+    .result-table th,.result-table td { padding:9px 0; border-top:1px solid var(--line); text-align:right; }
+    .result-table th:first-child,.result-table td:first-child { text-align:left; }
+    .result-table thead th { font-size:12px; font-weight:500; color:var(--muted); }
+    .result-table td:last-child { font-weight:750; }
+    .ending-stamp { display:inline-flex; align-items:center; border:1px solid #899e7c; color:var(--green); border-radius:4px; padding:4px 10px; margin-bottom:18px; font-size:12px; font-weight:800; letter-spacing:.08em; transform:rotate(-2deg); }
+    .ending-stamp.recharge { color:var(--red); border-color:#c49786; }
+    .ending-stamp.survival { color:var(--orange); border-color:#b69d71; }
+    .ending-copy { color:var(--muted); margin:16px 0 25px; }
+    .footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:5px 12px; margin-top:22px; color:var(--muted); font-size:11px; letter-spacing:.02em; }
+    noscript p { padding:24px; background:#fff7e9; }
+    @media(max-width:480px) {
+      .shell { padding:19px 16px 20px; }
+      .masthead { margin-bottom:17px; font-size:11px; }
+      .edition { letter-spacing:.03em; }
+      .content { padding:26px 22px 28px; }
+      .stats { gap:13px; }
+      .stat-value { font-size:23px; }
+      .stat-name { font-size:13px; }
+      .choice { padding:16px 13px; gap:11px; }
+      .choice-title { font-size:17px; }
+      .effects { gap:3px 9px; font-size:12px; }
+      .result-box { padding:15px; }
+      .result-table { font-size:13px; }
+      .week { gap:5px; margin-bottom:24px; }
+      .divider { margin:24px 0; }
+    }
+    @media(prefers-reduced-motion:no-preference) {
+      .content { animation:arrive .2s ease-out; }
+      @keyframes arrive { from { opacity:.6; transform:translateY(3px); } to { opacity:1; transform:translateY(0); } }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="masthead">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">7</span> CAMPUS WEEK</div>
+      <span class="edition">어느 대학생의 생존 노트</span>
+    </header>
+    <main id="game" class="notebook" aria-label="대학생으로 일주일 살아남기">
+      <noscript><p>게임을 시작하려면 브라우저의 JavaScript를 켜 주세요.</p></noscript>
+    </main>
+    <footer class="footer"><span>일주일, 일곱 번의 선택.</span><span>오늘의 나도 출석 완료.</span></footer>
+  </div>
+  <script>
+    'use strict';
+    (() => {
+      // 사용자 제공 CSV. 사건·선택 문구와 수치는 원문 그대로 유지한다.
+      const csv = `요일,사건,선택A,학업A,체력A,행복A,선택B,학업B,체력B,행복B
+월요일,1교시와 늦잠,수업에 간다,15,-10,-5,늦잠을 잔다,-10,15,5
+화요일,팀플 초안과 친구 약속,팀플 초안을 쓴다,15,-10,-5,친구를 만난다,-10,-5,15
+수요일,동아리와 도서관,동아리에 간다,-5,-10,20,도서관에 간다,15,-5,-10
+목요일,마감과 수면,밤새 마무리한다,20,-25,-10,잠을 충분히 잔다,-10,20,5
+금요일,나들이와 예습,나들이를 간다,-10,-5,20,다음 주 예습을 한다,15,-10,-5
+토요일,운동과 몰아 공부,가볍게 운동한다,0,20,10,몰아서 공부한다,20,-15,-5
+일요일,주간 계획과 드라마,다음 주를 계획한다,10,-5,5,드라마를 본다,-5,5,15`;
+      const days = csv.trim().split('\n').slice(1).map(line => {
+        const row = line.split(',');
+        return {
+          day:row[0], event:row[1], choices:[
+            { label:row[2], effects:row.slice(3,6).map(Number) },
+            { label:row[6], effects:row.slice(7,10).map(Number) }
+          ]
+        };
+      });
+      const names = ['학업','체력','행복'];
+      const prompts = [
+        '알람은 울렸고, 이불은 아직 따뜻하다.',
+        '단톡방 알림과 친구의 연락이 동시에 왔다.',
+        '오늘 오후, 내 자리는 어디로 할까.',
+        '마감은 다가오고, 눈꺼풀은 무거워진다.',
+        '금요일이다. 이번 주의 나에게 필요한 건?',
+        '밀린 공부도, 내 몸도 돌봄이 필요하다.',
+        '한 주의 마지막 밤. 내일이면 다시 월요일.'
+      ];
+      const game = document.getElementById('game');
+      const freshState = () => ({ phase:'start', day:0, stats:[50,50,50], result:null, ending:null });
+      let state = freshState();
+      let revision = 0;
+      const signed = n => n > 0 ? `+${n}` : n < 0 ? `−${Math.abs(n)}` : '0';
+      const effectClass = n => n < 0 ? 'effect-negative' : n > 0 ? 'effect-positive' : '';
+      const statsHtml = () => `<div class="stats" role="group" aria-label="현재 능력치">${state.stats.map((value,i) => `
+        <div class="stat ${value === 0 ? 'empty' : value < 40 ? 'low' : ''}">
+          <div class="stat-top"><span class="stat-name">${names[i]}</span><span class="stat-value">${value}</span></div>
+          <progress max="100" value="${value}" aria-label="${names[i]} ${value} / 100">${value} / 100</progress>
+        </div>`).join('')}</div>`;
+      const weekHtml = () => `<ol class="week" aria-label="이번 주 진행">${days.map((day,i) => `
+        <li class="${i === state.day ? 'today' : i < state.day ? 'past' : ''}" ${i === state.day ? 'aria-current="step"' : ''}>
+          <span aria-label="${day.day}${i < state.day ? ' 완료' : ''}">${day.day.slice(0,1)}</span>
+        </li>`).join('')}</ol>`;
+      const primary = (label,action) => `<button class="primary" type="button" data-action="${action}"><span>${label}</span><span class="arrow" aria-hidden="true">→</span></button>`;
+      function resultHtml() {
+        const result = state.result;
+        const limited = result.after.some((n,i) => n !== result.before[i] + result.effects[i]);
+        return `<section class="result-box" aria-label="오늘의 선택 결과">
+          <p class="result-label">${days[state.day].day} · 내가 고른 선택 ${result.letter}</p>
+          <h3 class="result-choice">${result.label}</h3>
+          <table class="result-table">
+            <thead><tr><th scope="col">능력치</th><th scope="col">선택 효과</th><th scope="col">이전 → 현재</th></tr></thead>
+            <tbody>${names.map((name,i) => `<tr><th scope="row">${name}</th><td class="${effectClass(result.effects[i])}">${signed(result.effects[i])}</td><td>${result.before[i]} → ${result.after[i]}</td></tr>`).join('')}</tbody>
+          </table>
+          ${limited ? '<p class="small-note">능력치는 0~100까지만 반영돼요. 선택 효과와 실제 변화량은 다를 수 있어요.</p>' : ''}
+        </section>`;
+      }
+      function startHtml() {
+        return `<p class="eyebrow">MONDAY — SUNDAY / 7 DAYS</p>
+          <h1 tabindex="-1" data-heading>대학생으로<br>일주일 살아남기</h1>
+          <p class="intro">수업도, 잠도, 내 기분도 챙겨야 하니까.<br>일곱 번의 선택으로 이번 주를 버텨 보자.</p>
+          <p class="pencil-note">마감은 기다려 주지 않지만, 선택은 내 몫.</p>
+          <div class="divider"></div>
+          ${statsHtml()}
+          <ul class="rules">
+            <li><span class="rule-number">01</span><span>월요일부터 일요일까지, 하루에 두 선택지 중 하나를 골라요.</span></li>
+            <li><span class="rule-number">02</span><span>능력치는 모두 50에서 시작해 0~100으로 유지돼요. 하나라도 0이면 즉시 <strong>재충전 필요</strong>.</span></li>
+            <li><span class="rule-number">03</span><span>7일을 버티고 모두 40 이상이면 <strong>균형 달인</strong>, 그 외에는 <strong>아슬아슬 생존</strong>.</span></li>
+          </ul>
+          ${primary('이번 주 시작하기','start')}
+          <p class="small-note">새로고침하거나 다시 열면 처음부터 시작해요.</p>`;
+      }
+      function choiceHtml() {
+        const today = days[state.day];
+        return `${weekHtml()}${statsHtml()}<div class="divider"></div>
+          <div class="day-label"><span>${today.day}</span><span class="day-count">${state.day+1} / 7일차</span></div>
+          <h2 tabindex="-1" data-heading>${today.event}</h2>
+          <p class="prompt">${prompts[state.day]}</p>
+          <div class="choices">${today.choices.map((choice,i) => `
+            <button class="choice" type="button" data-choice="${i}">
+              <span class="choice-letter" aria-hidden="true">${i === 0 ? 'A' : 'B'}</span>
+              <span class="choice-body"><span class="choice-title">${choice.label}</span>
+                <span class="effects">${choice.effects.map((n,j) => `<span class="${effectClass(n)}">${names[j]} ${signed(n)}</span>`).join('')}</span>
+              </span>
+            </button>`).join('')}</div>
+          <p class="small-note">숫자는 선택 후 반영될 효과예요. 한 번 고르면 되돌릴 수 없어요.</p>`;
+      }
+      function dayResultHtml() {
+        const sunday = state.day === days.length-1;
+        return `${weekHtml()}<p class="eyebrow">${days[state.day].day} / 선택 완료</p>
+          <h2 tabindex="-1" data-heading>${sunday ? '일주일, 버텨 냈다.' : '오늘의 선택은 여기까지.'}</h2>
+          <p class="prompt">${sunday ? '마지막 선택까지 반영됐어요. 이번 주의 결말을 확인해 볼까요?' : '얻은 것도, 조금 미뤄 둔 것도 있는 하루. 잠깐 숨을 골라요.'}</p>
+          ${resultHtml()}${statsHtml()}<div class="divider"></div>
+          ${primary(sunday ? '엔딩 보기' : '다음 날',sunday ? 'ending' : 'next')}
+          <p class="small-note">${sunday ? '7일차 완료. 모든 선택이 반영됐어요.' : '버튼을 누르기 전까지 다음 날로 넘어가지 않아요.'}</p>`;
+      }
+      function endingHtml() {
+        const recharge = state.ending === 'recharge';
+        const balanced = state.ending === 'balanced';
+        const title = recharge ? '재충전 필요' : balanced ? '균형 달인' : '아슬아슬 생존';
+        const copy = recharge ? '잠깐, 이번 주는 여기까지. 멈추는 것도 나를 돌보는 선택이야. 충분히 쉬고 다시 시작하자.' : balanced ? '수업도, 휴식도, 내 기분도 놓치지 않았다. 완벽하진 않아도, 꽤 괜찮게 살아낸 일주일.' : '조금 기울어진 한 주였지만, 어쨌든 일요일까지 왔다. 다음 주엔 나에게 필요한 걸 조금 더 챙겨 보자.';
+        return `<span class="ending-stamp ${recharge ? 'recharge' : balanced ? '' : 'survival'}">${recharge ? '잠시 쉬어 가기' : '일주일 생존 완료'}</span>
+          <p class="eyebrow">${days[state.day].day} / ${recharge ? `${state.day+1}일차에 멈춘 생존 노트` : '7일차 완료'}</p>
+          <h2 tabindex="-1" data-heading>${title}</h2>
+          <p class="ending-copy">${copy}</p>
+          ${statsHtml()}
+          ${recharge ? resultHtml() : '<div class="divider"></div>'}
+          ${primary('다시 시작','restart')}
+          <p class="small-note">시작 화면으로 돌아가요. 다음 도전도 학업·체력·행복 50부터.</p>`;
+      }
+      function choose(index) {
+        if (state.phase !== 'choice') return;
+        // DOM을 바꾸기 전에 상태를 잠근다. 이후 클릭은 같은 선택을 재적용할 수 없다.
+        state.phase = 'result';
+        const choice = days[state.day].choices[index];
+        const before = [...state.stats];
+        state.stats = before.map((value,i) => Math.min(100,Math.max(0,value + choice.effects[i])));
+        state.result = { label:choice.label, letter:index === 0 ? 'A' : 'B', effects:[...choice.effects], before, after:[...state.stats] };
+        if (state.stats.some(value => value === 0)) {
+          state.ending = 'recharge';
+          state.phase = 'ending';
+        } else if (state.day === days.length-1) {
+          state.ending = state.stats.every(value => value >= 40) ? 'balanced' : 'survival';
+        }
+        render();
+      }
+      function act(action) {
+        if (action === 'start' && state.phase === 'start') state.phase = 'choice';
+        else if (action === 'next' && state.phase === 'result' && state.day < days.length-1) {
+          state.day += 1;
+          state.phase = 'choice';
+          state.result = null;
+        } else if (action === 'ending' && state.phase === 'result' && state.day === days.length-1) state.phase = 'ending';
+        else if (action === 'restart' && state.phase === 'ending') state = freshState();
+        else return;
+        render();
+      }
+      function render(focus = true) {
+        const currentRevision = ++revision;
+        const content = state.phase === 'start' ? startHtml() : state.phase === 'choice' ? choiceHtml() : state.phase === 'result' ? dayResultHtml() : endingHtml();
+        game.innerHTML = `<div class="binding" aria-hidden="true"></div><div class="content">${content}</div>`;
+        game.querySelectorAll('button').forEach(button => {
+          button.addEventListener('click',event => {
+            // 지난 화면의 이벤트, 더블클릭의 두 번째 입력은 무시한다.
+            if (currentRevision !== revision || event.detail > 1) return;
+            button.disabled = true;
+            if (button.hasAttribute('data-choice')) choose(Number(button.dataset.choice));
+            else act(button.dataset.action);
+          });
+        });
+        if (focus) {
+          game.querySelector('[data-heading]').focus({ preventScroll:true });
+          window.scrollTo({ top:0, behavior:'instant' });
+        }
+      }
+      render(false);
+    })();
+  </script>
+</body>
+</html>
